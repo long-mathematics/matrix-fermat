@@ -46,6 +46,20 @@ Spectral search enumerates integral traces 1<=t<=T and positive integral s<t^2 r
 ## General deductions
 For any real SPD triple, X^n<Z^n and Y^n<Z^n in Loewner order; operator monotonicity of the positive nth root implies X<Z and Y<Z. Hence for integral triples each diagonal entry of Z strictly exceeds the corresponding entries of both X,Y. Minkowski's determinant inequality gives det(Z)^(n/d)>=det(X)^(n/d)+det(Y)^(n/d). Equality requires X^n,Y^n proportional, hence X,Y proportional. For rational SPD matrices this gives a scalar rational Fermat triple (Z too is proportional by unique SPD root), impossible for n>=3, so the inequality is strict. These are useful necessary filters, not a dimension bound.
 
+## Why strict positive definiteness is needed (2026-12-20)
+
+Each weakening of the hypothesis lets in solutions in dimensions too small for any dimension-dependent bound to hold. Run `python3 verify_indefinite.py` for exact checks.
+
+- **Semidefinite or singular.** diag(1,0)^n + diag(0,1)^n = I^n for every n, so d=2 works for every exponent. Nonsingularity is the minimum requirement.
+- **Nonsingular indefinite, commuting.** The number-field reduction still works, but it now produces totally real points (nonzero coordinates, signs arbitrary in each embedding) rather than totally positive ones. Kraus's point (18+17 sqrt 2, 18-17 sqrt 2, -42) on the cubic, and his totally real sextic points on the quintic, become admissible. The commuting quintic minimum then lies between 6 and 24 (four-copy realization), instead of D_c(5) >= 7. For n=4 the bound >= 4 survives, because the convexity argument shows the relevant cubic points are not even totally real.
+- **Nonsingular indefinite, noncommuting, n=4, d=2.** The spectral criterion above is valid for any real t and any s>0. Dropping the conditions t>0, t^2>s gives an exact solution:
+
+      X = [[34,0],[0,68]],  Y = [[5,-14],[-14,97]],  Z = [[-34,-17],[-17,102]],
+
+  with X^4+Y^4=Z^4 and XY-YX=[[0,-476],[476,0]]. X and Y are positive definite, while det Z = -3757, so Z is indefinite. The spectral types are (t,s) = (-3,1), (3,8), (2,17), up to scaling and sign. The positive-definite case n=4, d=2 remains the first open case of Conjecture B, so this example shows that positivity is essential there. [search_indefinite_spectral.py](../search_indefinite_spectral.py) runs the sign-free search; with |t|<=25 and s<=60 it finds nothing for n=5 or n=6.
+
+In the scalar case positivity costs nothing: for odd n negative values reduce to positive ones, and for even n signs are irrelevant. For matrices, different eigenvalues can carry different signs. Strict positive definiteness rules this out, and in the commuting case it is exactly total positivity of the associated number-field point.
+
 ## Prior work and next targets
 Barnett and Weitkamp (1961), Fermat conjecture for matrices, derive trace/determinant criteria for unrestricted 2x2 rational matrices: https://www.math.uaic.ro/~annalsmath/pdf-uri_anale/F1%281961%29/1%20F1%201961.pdf . The precise specialized symmetric-positive criterion and witness prior art still need checking. Chien and Meng (2021), doi:10.4134/BKMS.b200403, abstract reports some nonexistence classes involving symmetric rational matrices, but full hypotheses not yet retrieved. The broad reading of their abstract cannot exclude the exact cubic witnesses. Do not infer a conflict with the paper without full text. A 2026 computational blog has noncommuting symmetric examples which are indefinite (not admissible here): https://note.com/fumiaki2026/n/nf17beb7aa500?hl=en.
 

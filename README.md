@@ -14,6 +14,8 @@ $$X^n+Y^n=Z^n\quad\Longrightarrow\quad d\ge n-1.$$
 
 There is **no commutativity assumption** in B; commuting triples are permitted. Neither conjecture requires entrywise positivity, positivity of all minors (matrix total positivity), distinctness, or primitivity. Positive definiteness is strict. Rational and integral formulations are equivalent by clearing a common denominator. Both recover classical FLT at \(d=1\).
 
+Strict positive definiteness cannot be dropped: semidefinite matrices give diag(1,0)^n+diag(0,1)^n=I^n for every n, and nonsingular indefinite matrices already give a noncommuting 2-by-2 solution of X^4+Y^4=Z^4 ([verify_indefinite.py](verify_indefinite.py); details in the [unrestricted notes](notes/unrestricted-positive-definite.md)).
+
 In a solution, if any two matrices commute, all three commute, by uniqueness of positive-definite matrix roots. Thus genuine noncommutation is an unambiguous alternative.
 
 Write \(D(n)\) for the minimum dimension in B, and \(D_{\rm c}(n)\) for the minimum dimension among commuting solutions (infinity if none exist). The conjectures are \(D_{\rm c}(n)\ge n-1\) and \(D(n)\ge n-1\), respectively; \(D(n)\le D_{\rm c}(n)\).
