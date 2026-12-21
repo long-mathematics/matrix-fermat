@@ -4,7 +4,7 @@ Research on a dimension-dependent extension of Fermat's Last Theorem.
 
 ## Principal conjectures (2026-12-20)
 
-**Conjecture A (commutative Matrix FLT).** Let \(X,Y,Z\in M_d(\mathbb Q)\) be pairwise commuting, symmetric, positive-definite matrices. For every integer \(n\ge 3\),
+**Conjecture A (commutative Matrix FLT).** Let \(X,Y,Z\in M_d(\mathbb Q)\) be pairwise commuting, symmetric, **invertible** matrices (no positive-definiteness assumption). For every integer \(n\ge 3\),
 
 $$X^n+Y^n=Z^n\quad\Longrightarrow\quad d\ge n-1.$$
 
@@ -12,28 +12,50 @@ $$X^n+Y^n=Z^n\quad\Longrightarrow\quad d\ge n-1.$$
 
 $$X^n+Y^n=Z^n\quad\Longrightarrow\quad d\ge n-1.$$
 
-There is **no commutativity assumption** in B; commuting triples are permitted. Neither conjecture requires entrywise positivity, positivity of all minors (matrix total positivity), distinctness, or primitivity. Positive definiteness is strict. Rational and integral formulations are equivalent by clearing a common denominator. Both recover classical FLT at \(d=1\).
+There is **no commutativity assumption** in B; commuting triples are permitted. Neither conjecture requires entrywise positivity, positivity of all minors (matrix total positivity), distinctness, or primitivity. Positive definiteness in B is strict. Rational and integral formulations are equivalent by clearing a common denominator. Both recover classical FLT at \(d=1\). A covers a larger class of commuting matrices than B, whereas B covers noncommuting positive-definite matrices. Neither implies the other directly; both imply the original commuting SPD conjecture.
 
-Strict positive definiteness cannot be dropped: semidefinite matrices give diag(1,0)^n+diag(0,1)^n=I^n for every n, and nonsingular indefinite matrices already give a noncommuting 2-by-2 solution of X^4+Y^4=Z^4 ([verify_indefinite.py](verify_indefinite.py); details in the [unrestricted notes](notes/unrestricted-positive-definite.md)).
+Invertibility is essential in A: the singular commuting projections diag(1,0) and diag(0,1) sum to I and satisfy the equation for every n. Strict positive definiteness cannot be replaced by invertibility in B, as demonstrated by the counterexamples below.
 
-In a solution, if any two matrices commute, all three commute, by uniqueness of positive-definite matrix roots. Thus genuine noncommutation is an unambiguous alternative.
+In an SPD solution, if any two matrices commute, all three commute, by uniqueness of positive-definite matrix roots. This observation is not asserted for arbitrary invertible symmetric matrices. Thus genuine noncommutation is an unambiguous alternative.
 
-Write \(D(n)\) for the minimum dimension in B, and \(D_{\rm c}(n)\) for the minimum dimension among commuting solutions (infinity if none exist). The conjectures are \(D_{\rm c}(n)\ge n-1\) and \(D(n)\ge n-1\), respectively; \(D(n)\le D_{\rm c}(n)\).
+Write \(C(n)\) for the minimum dimension among invertible commuting symmetric solutions (A), \(D(n)\) for the minimum dimension among symmetric positive-definite (SPD) solutions (B), and retain \(D_{\rm c}(n)\) for the commuting SPD minimum used in the earlier notes. A and B assert \(C(n)\ge n-1\) and \(D(n)\ge n-1\), respectively. Both \(C(n)\le D_{\rm c}(n)\) and \(D(n)\le D_{\rm c}(n)\); there is no immediate comparison between C(n) and D(n). The minimum is taken as infinity if no solution exists.
 
 ## Current status
 
-| Exponent | Conjectured lower bound | Commuting | Without commutativity |
-|---|---:|---|---|
-| 3 | 2 | D_c(3) = 2 | D(3) = 2 |
-| 4 | 3 | D_c(4) >= 4 | Open at dimension 2 |
-| 5 | 4 | D_c(5) >= 7 | Open at dimensions 2–3 |
-| 6 | 5 | Open in general | Open in general |
-| 7 | 6 | D_c(7) >= 10 (literature-reported; supporting proof not independently audited here) | Open in general |
-| General | n−1 | Conjectural | Conjectural |
+| Exponent | Conjectured lower bound | Invertible commuting C | Commuting SPD D_c | Unrestricted SPD D |
+|---|---:|---|---|---|
+| 3 | 2 | = 2 | = 2 | = 2 |
+| 4 | 3 | >= 4 | >= 4 | Open at dimension 2 |
+| 5 | 4 | >= 6 (also <= 24) | >= 7 | Open at dimensions 2–3 |
+| 6 | 5 | Open in general | Open in general | Open in general |
+| 7 | 6 | >= 10 (*) | >= 10 (*) | Open in general |
+| General | n−1 | Conjectural | Conjectural | Conjectural |
 
-The quartic commuting bound follows from Aigner's classification of quadratic Fermat quartic points (the only quadratic field with a nonzero solution is imaginary) together with Faddeev's result that every cubic point lies on a line through a rational point; convexity of the real quartic oval then rules out totally real cubic points ([convexity notes](notes/convexity-and-genus-bound.md)). The quintic bound follows from Kraus's exclusion of totally real nontrivial points of degree <=5 and his classification of degree-six totally real points: the full coordinate-permutation Galois orbit is incompatible with positivity of both normalized coordinates in every embedding. Kraus also reports the septic lower bound, citing Sall and Tzermias.
+(*) Literature-reported; supporting proof not independently audited here.
+
+The quartic commuting bound follows from Aigner's classification of quadratic Fermat quartic points (the only quadratic field with a nonzero solution is imaginary) together with Faddeev's result that every cubic point lies on a line through a rational point; convexity of the real quartic oval then rules out totally real cubic points ([convexity notes](notes/convexity-and-genus-bound.md)). Kraus's exclusion of totally real nontrivial points of degree <=5 proves C(5)>=6. His totally real sextic points and the four-copy realization below give C(5)<=24. The stronger SPD bound D_c(5)>=7 uses his classification of degree-six totally real points: the full coordinate-permutation Galois orbit is incompatible with positivity of both normalized coordinates in every embedding. Kraus also reports the septic lower bound, citing Sall and Tzermias.
 
 The table records lower bounds, not exact minima except for the cubic. Neither principal conjecture is proved in general. Finite searches are not proofs of nonexistence over Q.
+
+## Why B requires positive definiteness: exact counterexamples
+
+**Quartic, dimension 2 (Claude).** The symmetric nonsingular integer matrices
+
+    X = [[34,0],[0,68]]
+    Y = [[5,-14],[-14,97]]
+    Z = [[-34,-17],[-17,102]]
+
+satisfy X^4+Y^4=Z^4 and do not commute. X and Y are positive definite; Z has determinant −3757 and is indefinite. This would violate B without positive definiteness (2 < 4−1).
+
+**Every odd exponent, dimension 4 (ChatGPT).** The fixed symmetric integer triple
+
+    X = [[2,0,0,0],[0,0,-2,0],[0,-2,0,0],[0,0,0,-2]]
+    Y = [[-1,1,1,1],[1,1,1,-1],[1,1,-1,1],[1,-1,1,1]]
+    Z = [[1,1,1,1],[1,1,-1,-1],[1,-1,-1,1],[1,-1,1,-1]]
+
+has X+Y=Z and X^2=Y^2=Z^2=4I. Each has eigenvalues 2,2,−2,−2, determinant 16, and is invertible but indefinite. X and Y do not commute. For every odd n, each nth power is 2^(n−1) times the matrix itself, so X^n+Y^n=Z^n. At every odd n>=7, d=4<n−1. This also rules out a dimension-growth-to-infinity conjecture for symmetric invertible matrices without commutativity or positivity.
+
+Run [verify_indefinite.py](verify_indefinite.py) to verify the identities exactly, including the identities proving the full infinite odd-exponent family. Neither nonsingular example contradicts A or B: they are noncommuting and not SPD.
 
 ## Exact cubic examples
 
@@ -73,19 +95,21 @@ Run [verify.py](verify.py) to check the identity, minors, positivity and commuta
 
 ## Arithmetic foundations and prior literature
 
-For a commuting triple, the rational algebra generated by X Z^{-1}, Y Z^{-1} is a product of totally real fields. Each field factor K has degree at most d and supplies a normalized point x^n+y^n=1 whose coordinates are positive under every real embedding of K. This number-field **total positivity is a consequence**, not an additional hypothesis on matrix entries or minors.
+For an invertible commuting symmetric triple, the rational algebra generated by X Z^{-1}, Y Z^{-1} is a product of totally real fields. Each field factor K has degree at most d and supplies a normalized point x^n+y^n=1 with xy nonzero. In A, signs of the real conjugates are unrestricted. For commuting SPD solutions the coordinates are positive under every real embedding: number-field **total positivity is a consequence**, not an additional hypothesis on matrix entries or minors.
 
-Let e(n) be the minimum degree of such a normalized algebraic point. The exploratory reduction and four-copy trace-form realization give
+Let r(n) be the least degree of a totally real field admitting a nonzero normalized Fermat point; let e(n) be the corresponding least degree with both coordinates totally positive. The reduction and four-copy trace-form realization (multiplication by field elements is symmetric with respect to the positive trace form, and invertible if the element is nonzero) yield
 
-$$e(n)\le D_{\rm c}(n)\le 4e(n).$$
+$r(n)\le C(n)\le 4r(n),\qquad e(n)\le D_{\rm c}(n)\le 4e(n).$
+
+In particular r(n)<=e(n). The strengthened A is implied by the bound r(n)>=n−1; the converse is not established.
 
 Pop's largeness theorem for the totally real algebraic field gives finiteness of e(n) for each n (apply it to exponent 2n and square the coordinates). The [dimension notes](notes/dimension-conjectures.md) also give a prime-power asymptotic result and nonconstructive existence arguments for genuinely noncommuting triples in some dimension. Those exploratory deductions need independent publication-level audit.
 
-**Debarre–Klassen connection.** In their 1992 preprint (published 1994), Debarre and Klassen ask whether all points of degree <=p−2 on the Fermat curve for prime p>=5 lie on the line x+y=z. Totally positive normalized points cannot lie on that line, because x^p+y^p < (x+y)^p for positive x,y. An affirmative answer would imply Conjecture A at those prime exponents. Jarvis and Meekin state a broader all-exponent formulation; exceptional solutions over nonreal fields require care. Unlike ordinary FLT, the sharp dimension bound at prime exponents and exponent four does not automatically imply the linear bound at all composite exponents.
+**Debarre–Klassen connection.** In their 1992 preprint (published 1994), Debarre and Klassen ask whether all points of degree <=p−2 on the Fermat curve for prime p>=5 lie on the line x+y=z. No nonzero real Fermat point can lie on that line for odd p: among the three nonzero real numbers x, y, −z with sum zero, two have the same sign, and the pth power of the sum of their absolute values is strictly larger than the sum of their pth powers. An affirmative answer would imply Conjecture A at those prime exponents. Jarvis and Meekin state a broader all-exponent formulation; exceptional solutions over nonreal fields require care. Unlike ordinary FLT, the sharp dimension bound at prime exponents and exponent four does not automatically imply the linear bound at all composite exponents.
 
-**Genus bound.** The [convexity notes](notes/convexity-and-genus-bound.md) show that, for n>=8, all but finitely many points of degree <=n−1 fail to be totally positive. They also propose the sharper commuting conjecture D_c(n) >= (n−1)(n−2)/2+1, the genus of the Fermat curve plus one, which matches every proven case (n=3, 4, 5).
+**Genus bound.** The [convexity notes](notes/convexity-and-genus-bound.md) show that, for n>=8, all but finitely many points of degree <=n−1 fail to be totally positive. They also propose the sharper **commuting SPD** conjecture e(n), D_c(n) >= (n−1)(n−2)/2+1, the genus of the Fermat curve plus one, consistent with the known lower bounds for n=3,4,5. This is not asserted for C(n) or r(n); indeed r(5)=6.
 
-Kraus's recent question about the least degree of a totally real nontrivial Fermat point is a closely related arithmetic predecessor. The matrix problem imposes a particular rational symmetric realization as well as positivity. The noncommuting version is not covered by this number-field reduction.
+Kraus's recent question about the least degree of a totally real nontrivial Fermat point is a closely related arithmetic predecessor. A imposes a particular rational symmetric realization but no signs; B retains positive definiteness. The noncommuting version is not covered by this number-field reduction.
 
 Selected references:
 - O. Debarre and M. Klassen, [Points of Low Degree on Smooth Plane Curves](https://arxiv.org/abs/alg-geom/9210004), 1992 preprint, published 1994.
@@ -99,7 +123,7 @@ Selected references:
 - M.-T. Chien and J. Meng, [Fermat's equation over 2-by-2 matrices](https://doi.org/10.4134/BKMS.b200403), Bull. Korean Math. Soc. 58 (2021), 609–616. The abstract identifies nonexistence results for particular matrix classes; the full hypotheses still need checking.
 - Barnett and Weitkamp (1961), [Fermat conjecture for matrices](https://www.math.uaic.ro/~annalsmath/pdf-uri_anale/F1%281961%29/1%20F1%201961.pdf), earlier trace/determinant criteria.
 
-The exact all-dimension positive-definite conjectures were not located in our preliminary priority search; this is **not a claim of established originality**. The commuting version is explicitly related to Debarre–Klassen, and the prior matrix literature must be fully audited.
+The exact all-dimension matrix conjectures were not located in our preliminary priority search; this is **not a claim of established originality**. The commuting version is explicitly related to Debarre–Klassen, and the prior matrix literature must be fully audited.
 
 ## Noncommuting research and next targets
 
@@ -112,8 +136,8 @@ Reproducible finite searches:
 Research priorities:
 1. Prove or disprove Conjecture B at n=4, d=2 (the first unresolved case).
 2. Investigate n=5, d=2,3 and n=6, d=2,3,4.
-3. Study totally positive low-degree Fermat points and rational symmetric realizations, including sharp commuting bounds.
-4. Pursue weaker asymptotic conjectures D(n)→infinity and D_c(n)→infinity; distinguish these from the stronger linear bounds.
+3. Study totally real low-degree Fermat points and rational symmetric realizations for A, and the more restrictive totally positive locus for commuting SPD bounds.
+4. Pursue weaker asymptotic conjectures C(n)→infinity and D(n)→infinity (also D_c(n)→infinity); distinguish these from the stronger linear bounds.
 5. Complete literature/priority and proof audits.
 
 This repository is a research record, not a claim that the general conjectures have been settled.
