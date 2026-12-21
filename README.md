@@ -18,7 +18,7 @@ $$
 
 All three specialize to classical Fermat's Last Theorem when $d=1$. Conjectures A and B each imply C; neither A nor B is known to imply the other.
 
-Positive definiteness is strict, and condition B imposes **no commutativity assumption**. None of the conjectures requires positive entries or positive minors. The rational and integer formulations are equivalent by clearing denominators.
+Positive definiteness is strict, and condition B imposes **no commutativity assumption**. None of the conjectures requires entrywise positivity or positivity of all minors (matrix total positivity). The rational and integer formulations are equivalent by clearing denominators.
 
 ## Known results
 
@@ -28,11 +28,11 @@ Write $C(n)$, $D(n)$ and $D_{\rm c}(n)$ for the minimum solution dimensions in s
 |---:|---:|---:|---:|---:|
 | 3 | 2 | **2** | **2** | **2** |
 | 4 | 3 | **4** | $\ge 2$ | $\ge 4$ |
-| 5 | 4 | $6$–$24$ | $\ge 2$ | $\ge 7$ |
+| 5 | 4 | $6\le C(5)\le 24$ | $\ge 2$ | $\ge 7$ |
 | 6 | 5 | Open | Open | Open |
 | 7 | 6 | $\ge 10$* | Open | $\ge 10$* |
 
-Bold values are exact minima; the other entries are bounds or open cases. The septic bounds (*) are reported in the literature and have not been independently audited in this project.
+Bold values are exact minima; the other entries are bounds or open cases. The septic bounds (asterisks) are reported in the literature and have not been independently audited in this project.
 
 - **Cubics:** all three minima equal two, with explicit commuting and noncommuting positive-definite solutions.
 - **Quartics:** the classification of quadratic and cubic points on the Fermat quartic, combined with real convexity, excludes nontrivial points over totally real fields of degree at most three. This gives the commuting lower bound of four. An explicit invertible symmetric triple attains it, proving $C(4)=4$. See the [quartic proof and construction](notes/quartic-commuting.md).
