@@ -23,13 +23,13 @@ Write \(D(n)\) for the minimum dimension in B, and \(D_{\rm c}(n)\) for the mini
 | Exponent | Conjectured lower bound | Commuting | Without commutativity |
 |---|---:|---|---|
 | 3 | 2 | D_c(3) = 2 | D(3) = 2 |
-| 4 | 3 | D_c(4) >= 3 | Open at dimension 2 |
+| 4 | 3 | D_c(4) >= 4 | Open at dimension 2 |
 | 5 | 4 | D_c(5) >= 7 | Open at dimensions 2–3 |
 | 6 | 5 | Open in general | Open in general |
 | 7 | 6 | D_c(7) >= 10 (literature-reported; supporting proof not independently audited here) | Open in general |
 | General | n−1 | Conjectural | Conjectural |
 
-The quartic commuting bound follows from Aigner's classification of quadratic Fermat quartic points (the only quadratic field with a nonzero solution is imaginary). The quintic bound follows from Kraus's exclusion of totally real nontrivial points of degree <=5 and his classification of degree-six totally real points: the full coordinate-permutation Galois orbit is incompatible with positivity of both normalized coordinates in every embedding. Kraus also reports the septic lower bound, citing Sall and Tzermias.
+The quartic commuting bound follows from Aigner's classification of quadratic Fermat quartic points (the only quadratic field with a nonzero solution is imaginary) together with Faddeev's result that every cubic point lies on a line through a rational point; convexity of the real quartic oval then rules out totally real cubic points ([convexity notes](notes/convexity-and-genus-bound.md)). The quintic bound follows from Kraus's exclusion of totally real nontrivial points of degree <=5 and his classification of degree-six totally real points: the full coordinate-permutation Galois orbit is incompatible with positivity of both normalized coordinates in every embedding. Kraus also reports the septic lower bound, citing Sall and Tzermias.
 
 The table records lower bounds, not exact minima except for the cubic. Neither principal conjecture is proved in general. Finite searches are not proofs of nonexistence over Q.
 
@@ -80,6 +80,8 @@ $$e(n)\le D_{\rm c}(n)\le 4e(n).$$
 Pop's largeness theorem for the totally real algebraic field gives finiteness of e(n) for each n (apply it to exponent 2n and square the coordinates). The [dimension notes](notes/dimension-conjectures.md) also give a prime-power asymptotic result and nonconstructive existence arguments for genuinely noncommuting triples in some dimension. Those exploratory deductions need independent publication-level audit.
 
 **Debarre–Klassen connection.** In their 1992 preprint (published 1994), Debarre and Klassen ask whether all points of degree <=p−2 on the Fermat curve for prime p>=5 lie on the line x+y=z. Totally positive normalized points cannot lie on that line, because x^p+y^p < (x+y)^p for positive x,y. An affirmative answer would imply Conjecture A at those prime exponents. Jarvis and Meekin state a broader all-exponent formulation; exceptional solutions over nonreal fields require care. Unlike ordinary FLT, the sharp dimension bound at prime exponents and exponent four does not automatically imply the linear bound at all composite exponents.
+
+**Genus bound.** The [convexity notes](notes/convexity-and-genus-bound.md) show that, for n>=8, all but finitely many points of degree <=n−1 fail to be totally positive. They also propose the sharper commuting conjecture D_c(n) >= (n−1)(n−2)/2+1, the genus of the Fermat curve plus one, which matches every proven case (n=3, 4, 5).
 
 Kraus's recent question about the least degree of a totally real nontrivial Fermat point is a closely related arithmetic predecessor. The matrix problem imposes a particular rational symmetric realization as well as positivity. The noncommuting version is not covered by this number-field reduction.
 
