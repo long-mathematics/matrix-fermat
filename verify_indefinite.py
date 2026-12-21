@@ -1,9 +1,10 @@
-"""Exact checks showing why strict positive definiteness is needed in Conjectures A and B.
+"""Exact checks showing why invertibility is needed in A and strict positivity in B.
 
 1. Semidefinite matrices give a trivial 2x2 solution for every exponent n.
 2. A noncommuting, nonsingular, indefinite 2x2 integer solution of X^4 + Y^4 = Z^4.
    Here X and Y are positive definite and Z is indefinite (det Z < 0). The
    positive-definite case n=4, d=2 of Conjecture B is still open.
+3. A fixed noncommuting, nonsingular, symmetric 4x4 triple works for every odd n.
 """
 
 def mul(a, b):
@@ -40,3 +41,17 @@ assert det(Z) == -3757                      # indefinite, nonsingular
 assert add(power(X, 4), power(Y, 4)) == power(Z, 4)
 assert mul(X, Y) != mul(Y, X)
 print("Semidefinite trivial solutions and the indefinite quartic witness verified exactly.")
+
+# 3. Odd-exponent counterexample. The square and sum identities prove
+#    X^n + Y^n = Z^n for every odd n, not merely the tested exponents.
+X = [[2,0,0,0],[0,0,-2,0],[0,-2,0,0],[0,0,0,-2]]
+Y = [[-1,1,1,1],[1,1,1,-1],[1,1,-1,1],[1,-1,1,1]]
+Z = [[1,1,1,1],[1,1,-1,-1],[1,-1,-1,1],[1,-1,1,-1]]
+four_I = [[4 if i == j else 0 for j in range(4)] for i in range(4)]
+for m in (X,Y,Z):
+    assert m == [list(row) for row in zip(*m)]
+    assert mul(m,m) == four_I  # inverse is m/4
+    assert sum(m[i][i] for i in range(4)) == 0  # eigenvalues +2,+2,-2,-2
+assert add(X,Y) == Z
+assert mul(X,Y) != mul(Y,X)
+print("Fixed nonsingular symmetric noncommuting triple for every odd exponent verified.")
