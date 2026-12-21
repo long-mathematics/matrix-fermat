@@ -1,10 +1,10 @@
 # Convexity, D_c(4) >= 4, and a genus conjecture (2026-12-20)
 
-Notation as in the README and `dimension-conjectures.md`: D_c(n) is the least size of a commuting triple of symmetric positive-definite integer matrices with X^n+Y^n=Z^n, and e(n) is the least degree of a totally real field carrying a totally positive point (x,y) on x^n+y^n=1. Known: e(n) <= D_c(n) <= 4e(n). All original bounds below are for the commuting SPD dimension D_c or e; they say nothing directly about the unrestricted SPD D(n) of Conjecture B. Conjecture A was subsequently strengthened to allow invertible symmetric commuting matrices without positivity (minimum C(n)). The quartic convexity exclusion in section 2 also gives C(4)>=4, but the positive-arc and genus conjectures apply only to the positive-definite setting.
+Notation as in the README and `dimension-conjectures.md`: D_c(n) is the least size of a commuting triple of symmetric positive-definite integer matrices with X^n+Y^n=Z^n, and e(n) is the least degree of a totally real field carrying a totally positive point (x,y) on x^n+y^n=1. Known: e(n) <= D_c(n) <= 4e(n). All original bounds below are for the commuting SPD dimension D_c or e; they say nothing directly about the unrestricted SPD D(n) of Conjecture B. Conjecture A was subsequently strengthened to allow invertible symmetric commuting matrices without positivity (minimum C(n)). The quartic convexity exclusion in section 2 also gives C(4)>=4. The [audited quartic proof and explicit witness](quartic-commuting.md) now establish C(4)=4. The positive-arc and genus conjectures apply only to the positive-definite setting.
 
 ## 1. Convexity lemma
 
-Let A_n = {(u,v) : u,v > 0, u^n+v^n = 1} be the positive arc. The region {u,v >= 0, u^n+v^n <= 1} is strictly convex, so:
+Let A_n = {(u,v) : u,v > 0, u^n+v^n = 1} be the positive arc. The full unit ball {|u|^n+|v|^n <= 1} is strictly convex for n>1; the positive arc lies on its boundary, so:
 
 - a real line meets A_n in at most 2 points;
 - a real line through one of the endpoints (1,0), (0,1) meets A_n in at most 1 further point.
