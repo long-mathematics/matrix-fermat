@@ -21,3 +21,15 @@ for m in (X,Y,Z):
 assert all(mul(a,b)==mul(b,a) for a,b in [(X,Y),(X,Z),(Y,Z)])
 assert [[x+y for x,y in zip(a,b)] for a,b in zip(cube(X),cube(Y))]==cube(Z)
 print("Verified.")
+
+# Small commuting cubic witnesses, including the entrywise-positive example.
+for x,y,z in (
+    ([[5,1],[1,4]], [[4,-1],[-1,5]], [[6,0],[0,6]]),
+    ([[11,6],[6,5]], [[7,3],[3,4]], [[12,6],[6,6]]),
+):
+    for m in (x,y,z):
+        assert m == [list(row) for row in zip(*m)]
+        assert m[0][0] > 0 and m[0][0]*m[1][1]-m[0][1]**2 > 0
+    assert all(mul(a,b)==mul(b,a) for a,b in ((x,y),(x,z),(y,z)))
+    assert [[a+b for a,b in zip(r,s)] for r,s in zip(cube(x),cube(y))] == cube(z)
+print("Both small commuting SPD cubic witnesses verified exactly.")
