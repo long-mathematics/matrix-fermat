@@ -1,6 +1,6 @@
 # Exact quartic commuting minimum: C(4)=4 (2026-12-20)
 
-Here C(n) is the minimum size of pairwise commuting, invertible, symmetric rational matrices satisfying X^n+Y^n=Z^n. The positive-definite commuting minimum D_c(n) is a separate quantity.
+Here C(n) is the minimum size of pairwise commuting, invertible, symmetric rational matrices satisfying X^n+Y^n=Z^n. This is the minimum for Conjecture A. The positive-definite commuting minimum D_c(n) (Conjecture C) is a separate quantity.
 
 **Theorem.** C(4)=4, and D_c(4)>=4. Every degree-three point on the Fermat quartic F_4: x^4+y^4=z^4 has residue field of signature (1,1). There are no nontrivial points over totally real fields of degree at most three.
 
