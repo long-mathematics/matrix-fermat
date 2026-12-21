@@ -19,6 +19,7 @@ Key power(M m,int n){ // symmetric powers commute with m
  I a=1,b=0,c=1;while(n--){I a1=a*m.a+b*m.b,b1=a*m.b+b*m.c,c1=b*m.b+c*m.c;a=a1;b=b1;c=c1;}return {a,b,c};}
 void print(M a){cout<<a.a<<" "<<a.b<<" "<<a.c<<"\n";}
 int main(int argc,char**argv){int n=argc>1?atoi(argv[1]):4,h=argc>2?atoi(argv[2]):35;
+ bool noncommuting_only=argc>3 && atoi(argv[3])!=0;
  if(n<1||h<1||h>1000)return 2;
  __int128 bound=1;for(int i=0;i<n;i++){bound*=2LL*h;if(bound>std::numeric_limits<I>::max()/2)return 2;}
  vector<pair<M,Key>>v;unordered_map<Key,M,H>dict;
@@ -40,6 +41,7 @@ int main(int argc,char**argv){int n=argc>1?atoi(argv[1]):4,h=argc>2?atoi(argv[2]
  if(cc>maxc||!ok[(aa%MOD)*MOD+(cc%MOD)])continue;
  for(I sign:{1,-1}){
  if(sign==-1&&b.b==0)continue;
+ if(noncommuting_only && (a.a-a.c)*sign*b.b==(b.a-b.c)*a.b)continue;
  ++tested;I bb=x.b+sign*y.b;
  auto it=dict.find({aa,abs(bb),cc});
  if(it!=dict.end()){
