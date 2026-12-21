@@ -1,6 +1,6 @@
 # Convexity, D_c(4) >= 4, and a genus conjecture (2026-12-20)
 
-Notation as in the README and `dimension-conjectures.md`: D_c(n) is the least size of a commuting triple of symmetric positive-definite integer matrices with X^n+Y^n=Z^n, and e(n) is the least degree of a totally real field carrying a totally positive point (x,y) on x^n+y^n=1. Known: e(n) <= D_c(n) <= 4e(n). All bounds below are for the commuting dimension D_c; they say nothing directly about the unrestricted D(n) of Conjecture B.
+Notation as in the README and `dimension-conjectures.md`: D_c(n) is the least size of a commuting triple of symmetric positive-definite integer matrices with X^n+Y^n=Z^n, and e(n) is the least degree of a totally real field carrying a totally positive point (x,y) on x^n+y^n=1. Known: e(n) <= D_c(n) <= 4e(n). All original bounds below are for the commuting SPD dimension D_c or e; they say nothing directly about the unrestricted SPD D(n) of Conjecture B. Conjecture A was subsequently strengthened to allow invertible symmetric commuting matrices without positivity (minimum C(n)). The quartic convexity exclusion in section 2 also gives C(4)>=4, but the positive-arc and genus conjectures apply only to the positive-definite setting.
 
 ## 1. Convexity lemma
 
@@ -44,7 +44,7 @@ Known values and bounds:
 
 **Conjecture (genus bound, commuting).** for all n >= 3, e(n) >= g(F_n) + 1 = (n-1)(n-2)/2 + 1, and hence D_c(n) >= (n-1)(n-2)/2 + 1.
 
-This is at least n for n >= 4, so it implies Conjecture A (D_c(n) >= n-1) and is stronger for n >= 5. Whether the unrestricted D(n) obeys a genus-type bound is a separate question, since the number-field reduction does not apply to noncommuting triples.
+This is at least n for n >= 4, so it implies the original commuting SPD dimension bound D_c(n)>=n-1 and is stronger for n>=5. It does not imply the strengthened A for C(n). Whether the unrestricted D(n) obeys a genus-type bound is a separate question, since the number-field reduction does not apply to noncommuting triples.
 
 **Heuristic.** For m <= g, sums of m points of A_n form an m-dimensional subset of the g-dimensional real Jacobian (a torus, since F_n(R) is connected for odd n). For n = 3, 4, 5, 7, J(F_n)(Q) is finite, so a totally positive divisor of degree m <= g must land on one of finitely many rational classes. In all known cases the case m = g is excluded by an explicit arithmetic argument. For m > g, the sums of m points cover an open set and no obstruction is expected.
 
