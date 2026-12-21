@@ -48,15 +48,23 @@ For any real SPD triple, X^n<Z^n and Y^n<Z^n in Loewner order; operator monotoni
 
 ## Why strict positive definiteness is needed (2026-12-20)
 
-Each weakening of the hypothesis lets in solutions in dimensions too small for any dimension-dependent bound to hold. Run `python3 verify_indefinite.py` for exact checks.
+Without invertibility, even commuting solutions can violate the dimension bound. Without positive definiteness, the unrestricted noncommuting bound fails even for nonsingular matrices. The strengthened commuting conjecture A permits invertible indefinite symmetric matrices and is still open. See the [README](../README.md) for the distinction. Run `python3 verify_indefinite.py` for exact checks.
 
 - **Semidefinite or singular.** diag(1,0)^n + diag(0,1)^n = I^n for every n, so d=2 works for every exponent. Nonsingularity is the minimum requirement.
-- **Nonsingular indefinite, commuting.** The number-field reduction still works, but it now produces totally real points (nonzero coordinates, signs arbitrary in each embedding) rather than totally positive ones. Kraus's point (18+17 sqrt 2, 18-17 sqrt 2, -42) on the cubic, and his totally real sextic points on the quintic, become admissible. The commuting quintic minimum then lies between 6 and 24 (four-copy realization), instead of D_c(5) >= 7. For n=4 the bound >= 4 survives, because the convexity argument shows the relevant cubic points are not even totally real.
+- **Nonsingular indefinite, commuting.** The number-field reduction still works, but it now produces totally real points (nonzero coordinates, signs arbitrary in each embedding) rather than totally positive ones. Kraus's point (18+17 sqrt 2, 18-17 sqrt 2, -42) on the cubic, and his totally real sextic points on the quintic, become admissible. The invertible commuting quintic minimum C(5) then lies between 6 and 24 (four-copy realization), instead of D_c(5) >= 7. For n=4 the bound >= 4 survives, because the convexity argument shows the relevant cubic points are not even totally real.
 - **Nonsingular indefinite, noncommuting, n=4, d=2.** The spectral criterion above is valid for any real t and any s>0. Dropping the conditions t>0, t^2>s gives an exact solution:
 
       X = [[34,0],[0,68]],  Y = [[5,-14],[-14,97]],  Z = [[-34,-17],[-17,102]],
 
   with X^4+Y^4=Z^4 and XY-YX=[[0,-476],[476,0]]. X and Y are positive definite, while det Z = -3757, so Z is indefinite. The spectral types are (t,s) = (-3,1), (3,8), (2,17), up to scaling and sign. The positive-definite case n=4, d=2 remains the first open case of Conjecture B, so this example shows that positivity is essential there. [search_indefinite_spectral.py](../search_indefinite_spectral.py) runs the sign-free search; with |t|<=25 and s<=60 it finds nothing for n=5 or n=6.
+
+- **Nonsingular indefinite, noncommuting, every odd exponent in dimension 4.** A second counterexample complements Claude's quartic witness:
+
+      X = [[2,0,0,0],[0,0,-2,0],[0,-2,0,0],[0,0,0,-2]]
+      Y = [[-1,1,1,1],[1,1,1,-1],[1,1,-1,1],[1,-1,1,1]]
+      Z = [[1,1,1,1],[1,1,-1,-1],[1,-1,-1,1],[1,-1,1,-1]]
+
+  All three are symmetric integer matrices, with square 4I and trace zero (hence two eigenvalues +2 and two −2, determinant 16). They satisfy X+Y=Z and XY!=YX. For odd n, M^n=2^(n−1) M for M=X,Y,Z. Therefore the triple satisfies the Fermat equation for every odd n, violating the bound d>=n−1 for every odd n>=7 and disproving dimension-growth-to-infinity in the absence of both commutativity and positive definiteness. The exact identities are checked in [verify_indefinite.py](../verify_indefinite.py). The strengthened A excludes these examples by commutativity, B by positive definiteness.
 
 In the scalar case positivity costs nothing: for odd n negative values reduce to positive ones, and for even n signs are irrelevant. For matrices, different eigenvalues can carry different signs. Strict positive definiteness rules this out, and in the commuting case it is exactly total positivity of the associated number-field point.
 
