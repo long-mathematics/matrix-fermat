@@ -25,7 +25,7 @@ Write \(C(n)\) for the minimum dimension among invertible commuting symmetric so
 | Exponent | Conjectured lower bound | Invertible commuting C | Commuting SPD D_c | Unrestricted SPD D |
 |---|---:|---|---|---|
 | 3 | 2 | = 2 | = 2 | = 2 |
-| 4 | 3 | >= 4 | >= 4 | Open at dimension 2 |
+| 4 | 3 | = 4 | >= 4 | Open at dimension 2 |
 | 5 | 4 | >= 6 (also <= 24) | >= 7 | Open at dimensions 2–3 |
 | 6 | 5 | Open in general | Open in general | Open in general |
 | 7 | 6 | >= 10 (*) | >= 10 (*) | Open in general |
@@ -33,9 +33,9 @@ Write \(C(n)\) for the minimum dimension among invertible commuting symmetric so
 
 (*) Literature-reported; supporting proof not independently audited here.
 
-The quartic commuting bound follows from Aigner's classification of quadratic Fermat quartic points (the only quadratic field with a nonzero solution is imaginary) together with Faddeev's result that every cubic point lies on a line through a rational point; convexity of the real quartic oval then rules out totally real cubic points ([convexity notes](notes/convexity-and-genus-bound.md)). Kraus's exclusion of totally real nontrivial points of degree <=5 proves C(5)>=6. His totally real sextic points and the four-copy realization below give C(5)<=24. The stronger SPD bound D_c(5)>=7 uses his classification of degree-six totally real points: the full coordinate-permutation Galois orbit is incompatible with positivity of both normalized coordinates in every embedding. Kraus also reports the septic lower bound, citing Sall and Tzermias.
+The quartic lower bound follows from the classical low-degree classification and convexity of the real quartic oval. The [audited quartic notes](notes/quartic-commuting.md) reconstruct Faddeev's classification via the 32 rational divisor classes using Ishitsuka–Ito–Ohshita's published Jacobian basis (Appendix A.1), and give a sharp dimension-four witness. Thus C(4)=4; the SPD minimum D_c(4) is not determined. Kraus's exclusion of totally real nontrivial points of degree <=5 proves C(5)>=6. His totally real sextic points and the four-copy realization below give C(5)<=24. The stronger SPD bound D_c(5)>=7 uses his classification of degree-six totally real points: the full coordinate-permutation Galois orbit is incompatible with positivity of both normalized coordinates in every embedding. Kraus also reports the septic lower bound, citing Sall and Tzermias.
 
-The table records lower bounds, not exact minima except for the cubic. Neither principal conjecture is proved in general. Finite searches are not proofs of nonexistence over Q.
+Exact minima are recorded for the cubic and for the invertible commuting quartic; the other bounds are lower bounds. Neither principal conjecture is proved in general. Finite searches are not proofs of nonexistence over Q.
 
 ## Why B requires positive definiteness: exact counterexamples
 
@@ -56,6 +56,18 @@ satisfy X^4+Y^4=Z^4 and do not commute. X and Y are positive definite; Z has det
 has X+Y=Z and X^2=Y^2=Z^2=4I. Each has eigenvalues 2,2,−2,−2, determinant 16, and is invertible but indefinite. X and Y do not commute. For every odd n, each nth power is 2^(n−1) times the matrix itself, so X^n+Y^n=Z^n. At every odd n>=7, d=4<n−1. This also rules out a dimension-growth-to-infinity conjecture for symmetric invertible matrices without commutativity or positivity.
 
 Run [verify_indefinite.py](verify_indefinite.py) to verify the identities exactly, including the identities proving the full infinite odd-exponent family. Neither nonsingular example contradicts A or B: they are noncommuting and not SPD.
+
+## Exact invertible commuting quartic: C(4)=4
+
+Let A=[[15,12],[12,-15]], B=[[22,34],[34,-22]]. Take X=A⊗I_2, Y=I_2⊗B and Z=41I_4, explicitly:
+
+    X = [[15,0,12,0],[0,15,0,12],[12,0,-15,0],[0,12,0,-15]]
+    Y = [[22,34,0,0],[34,-22,0,0],[0,0,22,34],[0,0,34,-22]]
+    Z = 41 I_4
+
+They are commuting symmetric invertible integer matrices. Since X^2=369I_4, Y^2=1640I_4 and 369^2+1640^2=41^4, they satisfy the quartic equation. Both X and Y are indefinite, so this proves the upper bound for C(4), not D_c(4). Together with the lower bound it proves **C(4)=4**.
+
+See [quartic-commuting.md](notes/quartic-commuting.md) for the audited proof and run [verify_quartic_commuting.py](verify_quartic_commuting.py) for exact verification of the witness and all 32 divisor classes. Credit Faddeev for the classical classification, Ishitsuka–Ito–Ohshita for the published Jacobian computation, Gemini for the reconstruction, and ChatGPT for the explicit matrix witness. Matrix-result priority has not been exhaustively checked.
 
 ## Exact cubic examples
 
@@ -101,7 +113,7 @@ Let r(n) be the least degree of a totally real field admitting a nonzero normali
 
 $r(n)\le C(n)\le 4r(n),\qquad e(n)\le D_{\rm c}(n)\le 4e(n).$
 
-In particular r(n)<=e(n). The strengthened A is implied by the bound r(n)>=n−1; the converse is not established.
+In particular r(n)<=e(n), and the quartic classification and witness give r(4)=C(4)=4. The strengthened A is implied by the bound r(n)>=n−1; the converse is not established.
 
 Pop's largeness theorem for the totally real algebraic field gives finiteness of e(n) for each n (apply it to exponent 2n and square the coordinates). The [dimension notes](notes/dimension-conjectures.md) also give a prime-power asymptotic result and nonconstructive existence arguments for genuinely noncommuting triples in some dimension. Those exploratory deductions need independent publication-level audit.
 
@@ -115,7 +127,9 @@ Selected references:
 - O. Debarre and M. Klassen, [Points of Low Degree on Smooth Plane Curves](https://arxiv.org/abs/alg-geom/9210004), 1992 preprint, published 1994.
 - F. Jarvis and P. Meekin, [The Fermat equation over Q(sqrt(2))](https://www.afjarvis.org.uk/maths/jarvismeekin08-fermat-jnt3079.pdf), Conjecture 1.2.
 - A. Kraus, [Points totalement réels de la courbe x^5+y^5+z^5=0](https://doi.org/10.5802/jtnb.1328), J. Théor. Nombres Bordeaux 37 (2025).
-- A. Aigner, Über die Möglichkeit von x^4+y^4=z^4 in quadratischen Körpern, Jahresber. Deutsch. Math.-Ver. 43 (1934), 226–228.
+- A. Aigner, Über die Möglichkeit von x^4+y^4=z^4 in quadratischen Körpern, Jahresber. Deutsch. Math.-Ver. 43 (1934), 226–229.
+- D. K. Faddeev, Dokl. Akad. Nauk SSSR 134 (1960), 776–777 (quartic low-degree point classification).
+- Y. Ishitsuka, T. Ito and T. Ohshita, [Explicit calculation of the mod 4 Galois representation associated with the Fermat quartic](https://arxiv.org/abs/1804.07109), Int. J. Number Theory (2020), Appendix A.1; DOI 10.1142/S1793042120500451.
 - P. Tzermias, [Parametrization of low-degree points on a Fermat curve](https://www.impan.pl/shop/en/publication/transaction/download/product/83103), Acta Arith. 108 (2003).
 - A. Khazanov, Fermat's Equation in Matrices, Serdica Math. J. 21 (1995), 19–40.
 - M. Le and C. Li, On Fermat's equation in integral 2×2 matrices, Period. Math. Hungar. 31 (1995), 219–222.
@@ -136,7 +150,7 @@ Reproducible finite searches:
 Research priorities:
 1. Prove or disprove Conjecture B at n=4, d=2 (the first unresolved case).
 2. Investigate n=5, d=2,3 and n=6, d=2,3,4.
-3. Study totally real low-degree Fermat points and rational symmetric realizations for A, and the more restrictive totally positive locus for commuting SPD bounds.
+3. Determine D_c(4) (is it 4?) and C(5) (is it 6?), using explicit totally real Fermat points and rational symmetric realizations; study the more restrictive totally positive locus for the commuting SPD bounds.
 4. Pursue weaker asymptotic conjectures C(n)→infinity and D(n)→infinity (also D_c(n)→infinity); distinguish these from the stronger linear bounds.
 5. Complete literature/priority and proof audits.
 
